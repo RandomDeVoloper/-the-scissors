@@ -78,6 +78,20 @@ Skill'ler baştan topluca yüklenmez; görev kapsamına göre seçilir ve talima
 
 ## Güncel kayıtlar
 
+### 2026-11-29 - Sonraki iş: makası tutuyormuş gibi locomotion
+
+- Kullanıcı Animation Sequence/Sequencer düzenlemesini tamamladı.
+- Eksik kalan sonraki görev: karakterin makası elinde tutuyormuş gibi görünmesi için locomotion/taşıma animasyonu eklemek.
+- Bu görev sonraki aşamaya bırakıldı; mevcut makas animasyonu tamamlanmış kabul ediliyor.
+
+### 2026-11-29 - Scissor Blockout geniş açılı animasyon aktarımı
+
+- Blender `Scissor_Blockout.blend` içindeki aç/kapa action'ının orta key açısı genişletildi: sol/sağ kanatlar yaklaşık `±0.80 rad` (toplam yaklaşık 92°), frame 1-10, 24 FPS.
+- Makara/pulley objeleri export dışında bırakıldı; makas parçaları skeletal FBX'e aktarıldı.
+- Güncel FBX: `Content/Art/Scissors/Scissor_OpenClose_Blender.fbx`.
+- Unreal yeniden import komutu hazır: `tools/import_scissor_blockout_ue.py` (materials ve textures açık).
+- Unreal mesh importu tamamlandı ve kaydedildi. Animasyon ayrı import edilerek `/Game/Art/Scissors/SK_Scissor_Blockout_Blender_Anim` asset'i güncellendi; log'da import edilen yol doğrulandı. Bu işlem Animation Sequence üzerinde elle yapılacak additive key yerine kaynak FBX'i güncellediği için kalıcıdır.
+
 ### 2026-11-26 — Çalışma günlüğü yeniden oluşturuldu
 
 - Discard sonrası `WORKLOG.md` yeniden oluşturuldu.
