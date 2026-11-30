@@ -78,6 +78,14 @@ Skill'ler baştan topluca yüklenmez; görev kapsamına göre seçilir ve talima
 
 ## Güncel kayıtlar
 
+### 2026-11-30 - Slot event-driven mimari teşhisi
+
+- Kullanıcı isteği doğrultusunda slot sistemi için `docs/slot_system_event_driven.md` oluşturuldu.
+- Mevcut prototip incelendi: `Spin` gerçek Function değil custom event olarak duruyor.
+- Fiziksel actor tarafında `ReceiveTick` kullanıldığı teyit edildi.
+- `SpinFromSystem` custom event çağrısının function çağrısı gibi kullanılması güvenilir kabul edilmedi.
+- Refactor hedefi: `BPI_SlotMachine` + dispatcher + Timeline/TimelineComponent; `Event Tick` ve `Cast To` tamamen kaldırılacak.
+
 ### 2026-11-29 - Sonraki iş: makası tutuyormuş gibi locomotion
 
 - Kullanıcı Animation Sequence/Sequencer düzenlemesini tamamladı.
@@ -128,3 +136,16 @@ Skill'ler baştan topluca yüklenmez; görev kapsamına göre seçilir ve talima
 - Belirti: bazi dusmanlar yerinde durup idle animasyonu oynatiyor. Teshis scriptleri: `tools/ue/diagnose_enemy_stuck.py`, `tools/ue/watch_stuck_enemies.py`.
 - Bulgu: takilanlar hep 50. dusmandan sonra spawn olanlar (index 50+), PathFollowing=MOVING, gecerli yol var ama hiz 0. `BP_Base_AIController` = DetourCrowdAIController; UCrowdManager varsayilan MaxAgents=50, kalabaliga giremeyen ajan hic hiz almiyor.
 - Duzeltme: `Config/DefaultEngine.ini` -> `[/Script/AIModule.CrowdManager] MaxAgents=300`. Editor yeniden baslatildi, PIE ile dogrulandi (kullanici: duzeldi).
+## 2026-11-30 - Event-driven slot refactor
+
+- `BPI_SlotMachine` oluşturuldu (`RequestSpin`, `CanSpin`).
+- `BP_SlotSystemComponent` içine gerçek `RequestSpin` Function graph eklendi; üç hedef 0–3 aralığında rastgele üretiliyor.
+- Unreal 5.8 Python binding’inde mevcut Blueprint’e interface uygulama API’si bulunamadı; actor tarafı editor üzerinden uygulanacak.
+- `Event Tick` ve eski fiziksel spin prototipi henüz kaldırılmadı; Timeline sürücüsü bağlanmadan kaldırılmayacak.
+
+## 2026-11-30 - Spin dönüşü onarımı
+
+- Kök neden bulundu: üç `SetRelativeRotation` node’u kopuktu; reel pivotlarına hiçbir dönüş uygulanmıyordu.
+- `Event Tick` kaldırıldı.
+- `SpinTimerStep` + non-looping `SetTimerByEvent` ile Tick’siz event-driven animasyon kuruldu.
+- Başlangıç hedefleri BeginPlay’de üretiliyor; her callback `SpinElapsed` ve X ekseni `Roll` rotasyonunu güncelliyor.
