@@ -149,3 +149,13 @@ Skill'ler baştan topluca yüklenmez; görev kapsamına göre seçilir ve talima
 - `Event Tick` kaldırıldı.
 - `SpinTimerStep` + non-looping `SetTimerByEvent` ile Tick’siz event-driven animasyon kuruldu.
 - Başlangıç hedefleri BeginPlay’de üretiliyor; her callback `SpinElapsed` ve X ekseni `Roll` rotasyonunu güncelliyor.
+- Değişiklikler henüz commit edilmedi; `git status` içinde `BP_BabyDoll.uasset` ve `BP_PhysicalSlotActor.uasset` modified olarak duruyor.
+
+## Yapılacaklar (açık işler)
+
+- **Sonuç bilgisi / kazanma gösterimi eksik**: son commit mesajı ("slot eklendi ama sonuç bilgisi ve tam oturmuyor gibi hissettiriyor") bunu doğruluyor. Spin bittiğinde reel sonuçlarının karşılaştırılıp oyuncuya bildirilmesi (win/lose, ödül) henüz tamamlanmadı veya güvenilir değil. Sonuç üretimi ile görsel animasyon ayrı tutulmalı (AGENTS.md kuralı).
+- **Timeline sürücüsü bağlanmadı**: `docs/slot_system_event_driven.md` planındaki `Timeline`/`TimelineComponent` tabanlı easing/yavaşlama hâlâ eklenmedi; şu an doğrusal `SpinTimerStep` callback'leri ile dönüyor.
+- **`BPI_SlotMachine` interface'i actor tarafına henüz uygulanmadı**: Python binding'de uygulama API'si bulunamadığı için editor üzerinden elle yapılması gerekiyor (`BP_PhysicalSlotActor` / ilgili slot actor'lar).
+- **Eski fiziksel spin prototipi tamamen temizlenmedi**: Event Tick kaldırıldı ama eski prototipe ait kalıntı node/değişkenlerin olup olmadığı tekrar kontrol edilmeli.
+- **BP_PhysicalSlotActor / BP_SlotSystemComponent arasında tekrar eden mantık** olup olmadığı gözden geçirilmeli (AGENTS.md: paylaşılan konfigürasyon tek yerde tutulmalı).
+- **Runtime doğrulama bekliyor**: spin rotasyon fix'i ve sonuç akışı PIE üzerinde henüz gözlemlenerek doğrulanmadı; "çalışıyor" iddiası şu an için kesinleşmiş değil.
